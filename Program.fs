@@ -28,3 +28,19 @@ assert(factorial 5 = 120)
 let addFromLambda = fun a b -> a + b // anonymous function
 assert(addFromLambda 3 10 = 13)     // use it like normal
 assert((((addFromLambda) 3) 10) = 13) // auto curries like normal
+
+// SICP-style lists from functions
+let rec nil name:obj =
+    if name = "nil?" then true else
+        nil
+
+let cons a b name:obj =
+    if name = "car" then a else
+        if name = "cdr" then b else
+            if name = "nil?" then false else
+                nil
+
+type SList = string -> obj
+let isNil (lst: SList) = lst "nil?" :?> bool //:?> is how you cast
+let car (lst: SList) : obj = lst "car"
+let cdr (lst : SList) = lst "cdr" :?> SList
